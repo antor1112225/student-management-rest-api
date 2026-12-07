@@ -16,25 +16,27 @@ The codebase follows a clean three-layer Spring Boot architecture inspired by [`
 
 ```text
 student-management-rest-api/
-├── pom.xml                                  # Maven build configuration (Spring Web, Validation, Test)
-├── application.properties                   # Server port (8080) and application name
+├── pom.xml                                       # Maven build configuration (Spring Web, Validation, Test)
 ├── postman/
 │   └── Student-Management-API.postman_collection.json
 └── src/
-    ├── main/java/com/studentapi/
-    │   ├── StudentManagementApplication.java # Spring Boot entry point
-    │   ├── model/
-    │   │   └── Student.java                 # Student POJO with Jakarta validation constraints
-    │   ├── service/
-    │   │   ├── StudentService.java          # Service interface
-    │   │   └── impl/StudentServiceImpl.java # HashMap-backed CRUD & validation logic
-    │   ├── controller/
-    │   │   └── StudentController.java       # @RestController for /api/students
-    │   └── exception/
-    │       ├── ApiErrorResponse.java        # JSON error payload
-    │       ├── DuplicateStudentException.java
-    │       ├── StudentNotFoundException.java
-    │       └── GlobalExceptionHandler.java  # @RestControllerAdvice exception mapper
+    ├── main/
+    │   ├── java/com/studentapi/
+    │   │   ├── StudentManagementApplication.java # Spring Boot entry point
+    │   │   ├── model/
+    │   │   │   └── Student.java                  # Student POJO with Jakarta validation constraints
+    │   │   ├── service/
+    │   │   │   ├── StudentService.java           # Service interface
+    │   │   │   └── impl/StudentServiceImpl.java  # HashMap-backed CRUD & validation logic
+    │   │   ├── controller/
+    │   │   │   └── StudentController.java        # @RestController for /api/students
+    │   │   └── exception/
+    │   │       ├── ApiErrorResponse.java         # JSON error payload
+    │   │       ├── DuplicateStudentException.java
+    │   │       ├── StudentNotFoundException.java
+    │   │       └── GlobalExceptionHandler.java   # @RestControllerAdvice exception mapper
+    │   └── resources/
+    │       └── application.properties            # Server port (8080) and application name
     └── test/java/com/studentapi/
         ├── controller/StudentControllerTest.java
         └── service/StudentServiceImplTest.java
